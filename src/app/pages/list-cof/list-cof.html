@@ -1,66 +1,61 @@
+<div class="container py-4">
 
-<input
-  type="text"
-  name="search"
-  class="form-control mb-4"
-  placeholder="Search By Title"
-  [(ngModel)]="searchtitle">
+  <!-- Titre + recherche -->
+  <div class="page-head mb-4">
+    <div>
+      <h2 class="mb-1">Liste des conférences</h2>
+      <p class="text-muted mb-0">Recherchez une conférence et réservez votre place.</p>
+    </div>
 
-<div class="row">
+    <input
+      type="text"
+      name="search"
+      class="form-control"
+      placeholder="Search By Title"
+      [(ngModel)]="searchtitle"
+    />
+  </div>
 
-  @for (conf of list; track conf.title) {
+  <!-- Cartes -->
+  <div class="row g-4">
+    @for (conf of list; track conf.id) {
+      @if (conf.title.toLowerCase().includes(searchtitle.toLowerCase())) {
+        <div class="col-md-6 col-lg-4">
+          <div class="conf-card h-100" [class.full]="conf.nbrMax - conf.nbrReservation == 0">
+            <div class="img-box">
+              <a [routerLink]="['/conference', conf.id]">
+                <img [src]="conf.picture" [alt]="conf.title" />
+              </a>
+              <span class="places">{{ conf.nbrMax - conf.nbrReservation }} places</span>
+            </div>
 
-    @if (conf.title.toLowerCase().includes(searchtitle.toLowerCase()) || searchtitle == "") {
-
-      <div class="col-md-4 mb-4">
-
-        <div class="card" style="width: 18rem;">
-
-          <img
-            [src]="conf.picture"
-            class="card-img-top conf-img"
-            [alt]="conf.title">
-
-          <div class="card-body">
-
-            <h5 class="card-title">{{ conf.title }}</h5>
-
-            <p class="card-text">
-              <strong>Description:</strong> {{ conf.description }}
-              <br>
-
-              <strong>Date:</strong> {{ conf.date }}
-              <br>
-
-              <strong>Available places:</strong> {{ conf.nbrMax - conf.nbrReservation }}<br><br>
+            <div class="conf-body">
+              <h5>
+                <a class="conf-link" [routerLink]="['/conference', conf.id]">{{ conf.title }}</a>
+              </h5>
+              <p class="desc">{{ conf.description }}</p>
+              <p class="date">📅 {{ conf.date }}</p>
+              <a class="details" [routerLink]="['/conference', conf.id]">Voir les détails →</a>
 
               @if (conf.nbrMax - conf.nbrReservation == 0) {
-                <!-- no places left: red -->
-                <button class="btn btn-sm btn-danger" >
-                  Participate
-                </button>
+                <!-- plus de places : rouge -->
+                <button class="btn btn-danger w-100 mt-auto" disabled>Complet</button>
               } @else if (conf.nbrMax - conf.nbrReservation < 10) {
-                <!-- less than 10 places left: orange -->
-                <button class="btn btn-sm btn-orange" (click)="participate(conf)">
+                <!-- moins de 10 places : orange -->
+                <button class="btn btn-orange w-100 mt-auto" (click)="participate(conf)">
                   Participate
                 </button>
               } @else {
-                <!-- still available: green -->
-                <button class="btn btn-sm btn-success" (click)="participate(conf)">
+                <!-- encore disponible : vert -->
+                <button class="btn btn-success w-100 mt-auto" (click)="participate(conf)">
                   Participate
                 </button>
               }
-
-            </p>
-
+            </div>
           </div>
-
         </div>
-
-      </div>
-
+      }
     }
-
-  }
+  </div>
 
 </div>

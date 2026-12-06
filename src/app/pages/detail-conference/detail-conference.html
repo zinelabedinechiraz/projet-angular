@@ -1,0 +1,46 @@
+<div class="container py-4">
+
+  <a routerLink="/list-cof" class="back">← Retour à la liste</a>
+
+  @if (conference) {
+    <div class="detail-card mt-3">
+      <div class="row g-0">
+        <!-- Image -->
+        <div class="col-md-5 img-box">
+          <img [src]="conference.picture" [alt]="conference.title" />
+        </div>
+
+        <!-- Infos -->
+        <div class="col-md-7">
+          <div class="detail-body">
+            <span class="badge-id">Conférence n° {{ conference.id }}</span>
+            <h2>{{ conference.title }}</h2>
+            <p class="desc">{{ conference.description }}</p>
+
+            <ul class="infos">
+              <li><strong>📅 Date :</strong> {{ conference.date }}</li>
+              <li><strong>👥 Réservations :</strong> {{ conference.nbrReservation }} / {{ conference.nbrMax }}</li>
+              <li><strong>🎟️ Places restantes :</strong> {{ conference.nbrMax - conference.nbrReservation }}</li>
+            </ul>
+
+            <!-- Etat de la conférence -->
+            @if (conference.nbrMax - conference.nbrReservation == 0) {
+              <span class="etat etat-red">Complet</span>
+            } @else if (conference.nbrMax - conference.nbrReservation < 10) {
+              <span class="etat etat-orange">Dernières places</span>
+            } @else {
+              <span class="etat etat-green">Disponible</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <!-- id qui n'existe pas -->
+    <div class="not-found mt-3">
+      <h4>Conférence introuvable 😕</h4>
+      <p class="mb-0">Aucune conférence ne correspond à cet identifiant.</p>
+    </div>
+  }
+
+</div>

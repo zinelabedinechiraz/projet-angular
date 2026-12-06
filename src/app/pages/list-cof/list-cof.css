@@ -1,34 +1,32 @@
-.conf-img {
-  width: 100%;
-  height: 180px;
-  object-fit: contain;
-  background-color: #f8f9fa;
+:host {
+  display: block;
+  background-color: #f4f6fb;
 }
 
-.btn-orange {
-  background-color: #fd7e14;
-  border-color: #fd7e14;
-  color: #fff;
+/* ---------- Titre + recherche ---------- */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  border-left: 5px solid #0f766e;
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
-.btn-orange:hover {
-  background-color: #e8590c;
-  border-color: #e8590c;
-  color: #fff;
+.page-head h2 {
+  font-weight: bold;
+  color: #1e293b;
 }
 
-/* ---------- search bar ---------- */
 input[name="search"] {
-  max-width: 500px;
-  padding: 12px 16px 12px 46px;
+  max-width: 360px;
+  padding: 11px 18px;
   border: 2px solid #e2e8f0;
-  border-radius: 12px;
-  background-color: #fff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: 16px center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 30px;
 }
 
 input[name="search"]::placeholder {
@@ -39,4 +37,114 @@ input[name="search"]::placeholder {
 input[name="search"]:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* ---------- Cartes conférences ---------- */
+.conf-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.conf-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.img-box {
+  position: relative;
+  background: #f8fafc;
+}
+
+.img-box img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  display: block;
+}
+
+.places {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.conf-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.conf-body h5 {
+  font-weight: bold;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.desc {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.date {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* Conférence complète : image grisée */
+.full img {
+  filter: grayscale(80%);
+  opacity: 0.7;
+}
+
+.full .places {
+  background: #dc2626;
+}
+
+/* Bouton orange (moins de 10 places) */
+.btn-orange {
+  background-color: #fd7e14;
+  border-color: #fd7e14;
+  color: #ffffff;
+}
+
+.btn-orange:hover {
+  background-color: #e8590c;
+  border-color: #e8590c;
+  color: #ffffff;
+}
+
+/* Liens vers le détail */
+.conf-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.conf-link:hover {
+  color: #2563eb;
+}
+
+.details {
+  font-size: 14px;
+  font-weight: bold;
+  color: #2563eb;
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+
+.details:hover {
+  text-decoration: underline;
 }

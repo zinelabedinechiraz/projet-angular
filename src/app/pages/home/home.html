@@ -1,57 +1,117 @@
-<div class="row">
+<div class="container py-4">
 
-  @for (p of list; track p.nom) {
+  <!-- Bannière -->
+  <div class="welcome mb-4">
+    <h2 class="mb-1">Bienvenue 👋</h2>
+    <p class="mb-0">Votre espace pour suivre vos conférences, vos amis et vos notifications.</p>
+  </div>
 
-    <div class="col-md-4 mb-4">
-
-      <div class="card" style="width: 18rem;">
-
-        <div class="card-body">
-
-          <h5 class="card-title">{{ p.prenom }} {{ p.nom }}</h5>
-
-          <p class="card-text">
-            <strong>Nom:</strong> {{ p.nom }}
-            <br>
-
-            <strong>Prénom:</strong> {{ p.prenom }}
-            <br>
-
-            <strong>Email:</strong> {{ p.email }}
-          </p>
-
-        </div>
-
-      </div>
-
+  <!-- Profil utilisateur -->
+  <section class="box box-blue mb-4">
+    <div class="box-head">
+      <span class="box-icon">👤</span>
+      <h5 class="mb-0">Profil utilisateur</h5>
     </div>
 
-  }
-
-</div>
-
-
-<!-- Liste des amis -->
-<div class="card friends-card mb-4">
-  <div class="card-body">
-    <h5 class="card-title">Liste des amis</h5>
-    <ul>
-      @for (f of friends; track f) {
-        <li>{{ f }}</li>
+    <div class="row g-3">
+      @for (p of list; track p.email) {
+        <div class="col-md-4">
+          <div class="profile">
+            <div class="avatar">{{ p.prenom.charAt(0) }}{{ p.nom.charAt(0) }}</div>
+            <div>
+              <div class="fw-bold">{{ p.prenom }} {{ p.nom }}</div>
+              <div class="small text-muted">{{ p.email }}</div>
+            </div>
+          </div>
+        </div>
       }
-    </ul>
-  </div>
-</div>
+    </div>
+  </section>
 
-<!-- Zone de notifications -->
-<div class="card notif-card mb-4">
-  <div class="card-body">
-    <h5 class="card-title">Zone de notifications</h5>
-    <p>Vous avez 2 nouvelles notifications.</p>
-    <button (click)="show = !show">Afficher les notifications</button>
-    @if (show) {
-      <p class="mt-2">Nouvelle conférence Angular</p>
-      <p>Nouvelle conférence React</p>
-    }
+  <div class="row g-4 mb-4">
+    <!-- Liste des amis -->
+    <div class="col-md-6">
+      <section class="box box-green h-100">
+        <div class="box-head">
+          <span class="box-icon">👥</span>
+          <h5 class="mb-0">Liste des amis</h5>
+        </div>
+        <ul class="friends">
+          @for (f of friends; track f) {
+            <li><span class="dot"></span>{{ f }}</li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <!-- Zone de notifications -->
+    <div class="col-md-6">
+      <section class="box box-orange h-100">
+        <div class="box-head">
+          <span class="box-icon">🔔</span>
+          <h5 class="mb-0">Zone de notifications</h5>
+        </div>
+        <p>Vous avez <strong>2</strong> nouvelles notifications.</p>
+        <button class="btn btn-sm btn-notif" (click)="show = !show">
+          {{ show ? 'Masquer' : 'Afficher' }} les notifications
+        </button>
+        @if (show) {
+          <ul class="notifs mt-3">
+            <li>📢 Nouvelle conférence Angular</li>
+            <li>🤝 Sarra vous a ajouté en ami</li>
+          </ul>
+        }
+      </section>
+    </div>
   </div>
+
+  <!-- Conférences -->
+  <section class="box box-teal">
+    <div class="box-head">
+      <span class="box-icon">📅</span>
+      <h5 class="mb-0">Conférences à venir</h5>
+    </div>
+
+    <div class="row g-4">
+      @for (conf of listCof; track conf.id) {
+        @if (conf.title.toLowerCase().includes(searchtitle.toLowerCase())) {
+          <div class="col-md-6 col-lg-4">
+            <div class="conf-card h-100" [class.full]="conf.nbrMax - conf.nbrReservation == 0">
+              <div class="img-box">
+                <a [routerLink]="['/conference', conf.id]">
+                <img [src]="conf.picture" [alt]="conf.title" />
+              </a>
+                <span class="places">{{ conf.nbrMax - conf.nbrReservation }} places</span>
+              </div>
+
+              <div class="conf-body">
+                <h5>
+                <a class="conf-link" [routerLink]="['/conference', conf.id]">{{ conf.title }}</a>
+              </h5>
+                <p class="desc">{{ conf.description }}</p>
+                <p class="date">📅 {{ conf.date }}</p>
+              <a class="details" [routerLink]="['/conference', conf.id]">Voir les détails →</a>
+
+                @if (conf.nbrMax - conf.nbrReservation == 0) {
+                  <!-- plus de places : rouge -->
+                  <button class="btn btn-danger w-100 mt-auto" disabled>Complet</button>
+                } @else if (conf.nbrMax - conf.nbrReservation < 10) {
+                  <!-- moins de 10 places : orange -->
+                  <button class="btn btn-orange w-100 mt-auto" (click)="participate(conf)">
+                    Participate
+                  </button>
+                } @else {
+                  <!-- encore disponible : vert -->
+                  <button class="btn btn-success w-100 mt-auto" (click)="participate(conf)">
+                    Participate
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </section>
+
 </div>
